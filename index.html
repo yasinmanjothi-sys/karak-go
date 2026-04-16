@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karak and Go — Stay Wavy, Karak Daily</title>
+  <meta name="description" content="Karak and Go — spiced tea, layered lattes, and that sunset-state-of-mind. The local cult favorite.">
+
+  <!-- Google Fonts: Noto Serif (headlines) + Plus Jakarta Sans (body) + Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =====================================================
+       TOP NAVIGATION BAR
+       Floating pill, glassmorphism, desktop-only links
+       ===================================================== -->
+  <nav class="top-nav" aria-label="Main navigation">
+    <div class="nav-brand">
+      <img src="assets/LOGO .svg" alt="Karak and Go" class="nav-logo">
+    </div>
+
+    <ul class="nav-links" role="list">
+      <li><a href="#menu" class="active">Menu</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#footer">Find Us</a></li>
+    </ul>
+
+    <button class="nav-cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+      Order Now
+    </button>
+
+    <!-- Mobile hamburger button -->
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile slide-out drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <button class="drawer-close" aria-label="Close menu">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <ul class="drawer-links" role="list">
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#community">Community</a></li>
+      <li><a href="#footer">Find Us</a></li>
+    </ul>
+    <button class="drawer-cta" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+      Order Now
+    </button>
+  </div>
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+
+  <main>
+
+    <!-- =====================================================
+         HERO SECTION
+         Mobile: centered stacked w/ die-cut drinks
+         Desktop: 2-col grid (text left, polaroid stack right)
+         ===================================================== -->
+    <section id="hero" class="hero-section" aria-label="Hero">
+
+      <!-- Mobile-only organic blob background -->
+      <div class="hero-blob" aria-hidden="true"></div>
+
+      <!-- Desktop organic wave SVG decoration -->
+      <div class="hero-wave-bg" aria-hidden="true">
+        <svg width="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <path d="M-100 200C200 100 400 500 800 300C1200 100 1500 400 1600 200V0H-100V200Z" fill="#f9dfb9"/>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+
+        <!-- Left: text column -->
+        <div class="hero-text">
+          <h1>
+            Less talk,<br>
+            more <span class="accent-secondary">Karak</span>.
+          </h1>
+          <p>The local cult favorite is finally here. Spiced tea, layered lattes, and that sunset-state-of-mind.</p>
+          <div class="hero-cta-group">
+            <button class="btn-primary-hero" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+              DRINK NOW
+            </button>
+            <button class="btn-secondary-hero" onclick="document.getElementById('culture').scrollIntoView({behavior:'smooth'})">
+              OUR STORY
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: die-cut drink stack -->
+        <div class="hero-drinks" aria-label="Signature drinks">
+
+          <!-- Background star decal -->
+          <span class="hero-star-decal material-symbols-outlined" style="font-variation-settings:'FILL' 1;" aria-hidden="true">star</span>
+
+          <!-- NEW DROP badge -->
+          <div class="hero-badge" aria-label="New drink drop">NEW DROP!</div>
+
+          <!-- Drink card 1 — Iced Matcha -->
+          <div class="drink-card drink-1">
+            <img src="assets/iced-matcha-cutout.png"
+                 alt="Iced matcha latte with creamy oat milk"
+                 onerror="this.src='https://placehold.co/200x260/bdece3/002c27?text=Matcha'">
+          </div>
+
+          <!-- Drink card 2 — Iced Karak -->
+          <div class="drink-card drink-2">
+            <img src="assets/iced-karak-cutout.png"
+                 alt="Iced karak tea with milk swirl"
+                 onerror="this.src='https://placehold.co/220x290/feca4b/002c27?text=Karak'">
+          </div>
+
+          <!-- Drink card 3 — Strawberry (desktop only, hidden via CSS on mobile if desired) -->
+          <div class="drink-card drink-3" style="display:none;">
+            <img src="assets/strawberry-drink.png"
+                 alt="Strawberry specialty drink"
+                 onerror="this.src='https://placehold.co/180x240/ffb7c5/002c27?text=Strawberry'">
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         NEW DROPS
+         Three new drinks, warm-stripe background
+         ===================================================== -->
+    <section class="drops-section" aria-label="New drinks">
+      <div class="drops-inner">
+
+        <div class="drops-headline-wrap">
+          <h2 class="drops-heading">Your New Order</h2>
+          <span class="drops-sub">✦ Just Arrived ✦</span>
+        </div>
+
+        <div class="drops-grid">
+          <div class="drop-card">
+            <div class="drop-img-wrap">
+              <img src="assets/iced-karak-cutout.png" alt="Rose Iced Karak">
+            </div>
+            <span class="drop-label">Rose Iced Karak</span>
+          </div>
+          <div class="drop-card drop-card--center">
+            <div class="drop-img-wrap">
+              <img src="assets/strawberry-drink.png" alt="Strawberry Matcha — Now in Max">
+            </div>
+            <span class="drop-label">Strawberry Matcha — Now in Max</span>
+          </div>
+          <div class="drop-card">
+            <div class="drop-img-wrap">
+              <img src="assets/matcha-drink.png" alt="Coconut Cloud Matcha">
+            </div>
+            <span class="drop-label">Coconut Cloud Matcha</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         CULTURE MODULE
+         "Less talk more Karak"
+         Checkerboard bg + polaroid photo + body copy
+         ===================================================== -->
+    <section id="culture" class="culture-section" aria-label="Karak culture">
+
+      <div class="culture-inner">
+
+        <!-- Polaroid photo card -->
+        <div style="position:relative; display:inline-block;">
+          <div class="culture-card">
+            <!-- Digital tape -->
+            <div class="digital-tape">Less talk more Karak</div>
+            <!-- Corner tape (desktop) -->
+            <div class="tape-corner" aria-hidden="true"></div>
+
+            <img class="culture-card-img"
+                 src="assets/polaroid-cafe.png"
+                 alt="Friends laughing together at Karak and Go cafe"
+                 onerror="this.src='https://placehold.co/320x280/fff2e2/002c27?text=Cafe+Scene'">
+            <p class="culture-card-caption">Est. 2024</p>
+          </div>
+
+          <!-- Decorative bow icon -->
+          <span class="material-symbols-outlined"
+                aria-hidden="true"
+                style="position:absolute;bottom:-1.5rem;right:-1.5rem;font-size:2.5rem;color:var(--primary);transform:rotate(12deg);font-variation-settings:'FILL' 1;">
+            featured_seasonal_and_gifts
+          </span>
+        </div>
+
+        <!-- Text block -->
+        <div>
+          <h2 class="culture-headline">
+            <i class="sparkle" aria-hidden="true">✦</i>Less talk<br>more Karak<i class="sparkle" aria-hidden="true">✦</i>
+          </h2>
+          <p class="culture-body">
+            We're a culture of morning risers and midnight talkers. Karak isn't just a drink; it's the rhythm of our streets, distilled into a cup of liquid gold.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         MENU CAROUSEL — "The Daily Menu"
+         Vertical-stripes bg, horizontal snap-scroll
+         Uses local assets
+         ===================================================== -->
+    <section id="menu" class="menu-section" aria-label="Our menu">
+
+      <div class="menu-header">
+        <div class="menu-header-text">
+          <span class="menu-category-label">Our Favorites</span>
+          <h2 class="menu-title">The Daily<br>Menu</h2>
+        </div>
+        <span class="menu-scroll-hint">Scroll to Explore →</span>
+      </div>
+
+      <div class="menu-carousel no-scrollbar" id="menuCarousel" role="list">
+
+        <!-- Card 1: Classic Karak -->
+        <div class="menu-card" role="listitem">
+          <div class="menu-card-img-wrap">
+            <img src="assets/karak-drink.png"
+                 alt="Classic Karak — slow-cooked spices, signature tea"
+                 onerror="this.src='https://placehold.co/280x350/ffebd1/002c27?text=Classic+Karak'">
+          </div>
+          <h3 class="menu-card-name">OG Karak</h3>
+          <p class="menu-card-desc">Slow-cooked spices, signature tea.</p>
+          <div class="menu-card-meta">
+            <span class="menu-card-price">KShs 5.50</span>
+            <button class="menu-card-add die-cut">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 2: Matcha Girlie -->
+        <div class="menu-card" role="listitem">
+          <div class="menu-card-img-wrap">
+            <img src="assets/matcha-drink.png"
+                 alt="Matcha Girlie — ceremonial grade, silky oat milk"
+                 onerror="this.src='https://placehold.co/280x350/bdece3/002c27?text=Matcha+Girlie'">
+          </div>
+          <h3 class="menu-card-name">Matcha Girlie</h3>
+          <p class="menu-card-desc">Ceremonial grade, silky oat milk.</p>
+          <div class="menu-card-meta">
+            <span class="menu-card-price">KShs 6.75</span>
+            <button class="menu-card-add die-cut">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 3: Strawberry -->
+        <div class="menu-card" role="listitem">
+          <div class="menu-card-img-wrap">
+            <img src="assets/strawberry-drink.png"
+                 alt="I'm Just A Girl — strawberry hibiscus blend"
+                 onerror="this.src='https://placehold.co/280x350/ffdad6/002c27?text=Strawberry'">
+          </div>
+          <h3 class="menu-card-name">I'm Just A Girl</h3>
+          <p class="menu-card-desc">Strawberry, hibiscus, coconut foam.</p>
+          <div class="menu-card-meta">
+            <span class="menu-card-price">KShs 7.00</span>
+            <button class="menu-card-add die-cut">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 4: Iced Matcha Cutout variant -->
+        <div class="menu-card" role="listitem">
+          <div class="menu-card-img-wrap">
+            <img src="assets/iced-matcha-cutout.png"
+                 alt="Iced Matcha — cold brew matcha over ice"
+                 onerror="this.src='https://placehold.co/280x350/bdece3/002c27?text=Iced+Matcha'">
+          </div>
+          <h3 class="menu-card-name">Iced Matcha</h3>
+          <p class="menu-card-desc">Cold brew matcha, light sweetness.</p>
+          <div class="menu-card-meta">
+            <span class="menu-card-price">KShs 6.50</span>
+            <button class="menu-card-add die-cut">Add</button>
+          </div>
+        </div>
+
+        <!-- Card 5: Iced Karak Cutout variant -->
+        <div class="menu-card" role="listitem">
+          <div class="menu-card-img-wrap">
+            <img src="assets/iced-karak-cutout.png"
+                 alt="Iced Karak — karak tea on ice with condensed milk"
+                 onerror="this.src='https://placehold.co/280x350/ffebd1/002c27?text=Iced+Karak'">
+          </div>
+          <h3 class="menu-card-name">Iced Karak</h3>
+          <p class="menu-card-desc">Classic karak, chilled over ice.</p>
+          <div class="menu-card-meta">
+            <span class="menu-card-price">KShs 5.75</span>
+            <button class="menu-card-add die-cut">Add</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================
+         EATS — Full tabbed menu
+         Sourced directly from the K&G Eats menu
+         ===================================================== -->
+    <section id="eats" class="eats-section" aria-label="Full menu">
+      <div class="eats-inner">
+
+        <div class="eats-header">
+          <span class="menu-category-label">The Full Menu</span>
+          <h2 class="eats-title">Menu</h2>
+        </div>
+
+        <!-- Tab buttons -->
+        <div class="eats-tabs" role="tablist" aria-label="Menu categories">
+          <button class="eats-tab active" role="tab" aria-selected="true" data-tab="drinks">Drinks</button>
+          <button class="eats-tab" role="tab" aria-selected="false" data-tab="sandos">Sandos</button>
+          <button class="eats-tab" role="tab" aria-selected="false" data-tab="sweets">Sweets &amp; More</button>
+          <button class="eats-tab" role="tab" aria-selected="false" data-tab="sauces">Sauces</button>
+        </div>
+
+        <!-- Tab panels -->
+        <div class="eats-panels">
+
+          <!-- Drinks -->
+          <div class="eats-panel" id="tab-drinks" role="tabpanel">
+
+            <h3 class="eats-category-heading">Hot</h3>
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Karak</h4></div>
+                <span class="eats-item-price">250</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Flat White</h4></div>
+                <span class="eats-item-price">400</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Americano</h4></div>
+                <span class="eats-item-price">350</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Cappuccino</h4></div>
+                <span class="eats-item-price">400</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Spanish Latte</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Caramel Macchiato</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+            </ul>
+
+            <h3 class="eats-category-heading">Iced</h3>
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Iced Karak</h4></div>
+                <span class="eats-item-price">550</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Iced Americano</h4></div>
+                <span class="eats-item-price">350</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Iced Spanish Latte</h4></div>
+                <span class="eats-item-price">500</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Iced Vanilla Matcha Latte</h4></div>
+                <span class="eats-item-price">620</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Iced Brown Sugar Shaken Espresso</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+            </ul>
+
+            <h3 class="eats-category-heading">Mojitos</h3>
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Classic</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Strawberry</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Passion</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Vimto Fizz</h4></div>
+                <span class="eats-item-price">450</span>
+              </li>
+            </ul>
+
+            <h3 class="eats-category-heading">Milkshakes</h3>
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Vanilla Milkshake</h4></div>
+                <span class="eats-item-price">550</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info"><h4 class="eats-item-name">Espresso Milkshake</h4></div>
+                <span class="eats-item-price">550</span>
+              </li>
+            </ul>
+
+            <div class="eats-addons">
+              <h3 class="eats-addons-title">Add-ons</h3>
+              <ul class="eats-list">
+                <li class="eats-item">
+                  <div class="eats-item-info">
+                    <h4 class="eats-item-name">Milk Alternatives</h4>
+                    <p class="eats-item-desc">Oat, Soy or Almond</p>
+                  </div>
+                  <span class="eats-item-price">120</span>
+                </li>
+                <li class="eats-item">
+                  <div class="eats-item-info"><h4 class="eats-item-name">Extra Shot of Espresso</h4></div>
+                  <span class="eats-item-price">100</span>
+                </li>
+                <li class="eats-item">
+                  <div class="eats-item-info"><h4 class="eats-item-name">Extra Matcha</h4></div>
+                  <span class="eats-item-price">100</span>
+                </li>
+                <li class="eats-item">
+                  <div class="eats-item-info"><h4 class="eats-item-name">Extra Syrup</h4></div>
+                  <span class="eats-item-price">80</span>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
+          <!-- Sandos -->
+          <div class="eats-panel eats-panel--hidden" id="tab-sandos" role="tabpanel">
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Shawarma Sliders</h3>
+                  <p class="eats-item-desc">Three marinated shawarma chicken sliders, topped with our house-made garlic and K&amp;G special sauce. Served <em>Spicy or Mild</em>.</p>
+                </div>
+                <span class="eats-item-price">1250</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">K&amp;G Chicken</h3>
+                  <p class="eats-item-desc">Our signature chicken served <em>Spicy or Mild</em> on your choice of <strong>Brown/White Bread</strong> or <strong>Freshly Baked Rolls</strong>.</p>
+                </div>
+                <span class="eats-item-price">820</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Beef &amp; Cheese</h3>
+                  <p class="eats-item-desc">Slow marinated beef with melted cheese and K&amp;G Special Sauce on your choice of <strong>Brown/White Bread</strong> or <strong>Freshly Baked Rolls</strong>.</p>
+                </div>
+                <span class="eats-item-price">850</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Shredded Chicken Salad</h3>
+                  <p class="eats-item-desc">Served hot or cold on your choice of <strong>Brown or White Bread</strong> or <strong>Freshly Baked Rolls</strong>.</p>
+                </div>
+                <span class="eats-item-price">820</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Grilled Cheese</h3>
+                  <p class="eats-item-desc">Double the cheese, double the flavour — melted, comforting, our take on a classic. Served on your choice of <strong>Brown or White Bread</strong>.</p>
+                </div>
+                <span class="eats-item-price">450</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Egg &amp; Cheese Breakfast Sandwich</h3>
+                  <p class="eats-item-desc">Served <em>Spicy or Mild</em> on <strong>Brown or White Bread</strong> or <strong>Freshly Baked Rolls</strong> with our Karak Sauce.</p>
+                </div>
+                <span class="eats-item-price">550</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sweets & More -->
+          <div class="eats-panel eats-panel--hidden" id="tab-sweets" role="tabpanel">
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Chapati</h3>
+                  <p class="eats-item-desc">2 served with your choice of Nutella or Honey.</p>
+                </div>
+                <span class="eats-item-price">300</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Tiraleche</h3>
+                  <p class="eats-item-desc">Karak &amp; Go's Signature <em>Tiramisu &amp; Tres Leche</em> combination.</p>
+                </div>
+                <span class="eats-item-price">650</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Sauces -->
+          <div class="eats-panel eats-panel--hidden" id="tab-sauces" role="tabpanel">
+            <ul class="eats-list">
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Karak Special Sauce</h3>
+                </div>
+                <span class="eats-item-price">—</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Green Chilli</h3>
+                </div>
+                <span class="eats-item-price">—</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Garlic</h3>
+                </div>
+                <span class="eats-item-price">—</span>
+              </li>
+              <li class="eats-item">
+                <div class="eats-item-info">
+                  <h3 class="eats-item-name">Extra Sauce</h3>
+                </div>
+                <span class="eats-item-price">70</span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         COMMUNITY GRID — "Stay Wavy In The Wild"
+         CSS columns masonry, local gallery + sticker assets
+         ===================================================== -->
+    <section id="community" class="community-section" aria-label="Community scrapbook">
+
+      <div class="community-header">
+        <span class="community-eyebrow">Our Community</span>
+        <h2 class="community-title"><i class="sparkle" aria-hidden="true">✦</i>Stay Wavy<br>In The Wild<i class="sparkle" aria-hidden="true">✦</i></h2>
+      </div>
+
+      <!-- Mock Instagram grid — swap for Behold widget when going live -->
+      <div class="instagram-feed-wrap">
+        <div class="ig-grid">
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/gallery-1.png" alt="Karak and Go vibes">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/karak-drink.png" alt="Signature karak">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/gallery-2.png" alt="Friends at Karak and Go">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/matcha-drink.png" alt="Iced matcha latte">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/polaroid-cafe.png" alt="Cafe scene">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/strawberry-drink.png" alt="Strawberry drink">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/iced-karak-cutout.png" alt="Iced karak">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/gallery-1.png" alt="Karak culture">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+          <a class="ig-post" href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram post">
+            <img src="assets/iced-matcha-cutout.png" alt="Iced matcha">
+            <div class="ig-post-overlay"><span class="material-symbols-outlined">favorite</span></div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="community-cta-row">
+        <a href="https://www.instagram.com/karakandgo"
+           target="_blank"
+           rel="noopener"
+           class="btn-community">Follow @karakandgo</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- =====================================================
+       LOCATION STRIP
+       Westlands — Manohar Centre
+       ===================================================== -->
+  <section class="location-strip" aria-label="Find us">
+    <div class="location-strip-inner">
+      <span class="location-eyebrow">Now Open</span>
+      <h2 class="location-name">T Mall</h2>
+      <p class="location-sub">✦ Your Favourites Are Here ✦</p>
+      <p class="location-address">
+        <span class="material-symbols-outlined" style="font-size:1.1rem;">location_on</span>
+        Langata Rd, T Mall
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================
+       FOOTER
+       Rounded top, warm sand bg, nav links, social icons
+       ===================================================== -->
+  <footer id="footer" class="site-footer" aria-label="Site footer">
+    <div class="footer-brand">
+      <img src="assets/LOGO .svg" alt="Karak and Go" class="footer-logo">
+    </div>
+
+    <ul class="footer-links" role="list">
+      <li><a href="#">Privacy</a></li>
+      <li><a href="#">Terms</a></li>
+      <li><a href="#">Brew Guide</a></li>
+      <li><a href="#">Wholesale</a></li>
+      <li><a href="#">Hours</a></li>
+    </ul>
+
+    <div class="footer-socials" aria-label="Social media links">
+      <a href="#" aria-label="Email us">
+        <span class="material-symbols-outlined">alternate_email</span>
+      </a>
+      <a href="https://www.instagram.com/karakandgo" target="_blank" rel="noopener" aria-label="Instagram">
+        <span class="material-symbols-outlined">camera_enhance</span>
+      </a>
+      <a href="#" aria-label="Find our location">
+        <span class="material-symbols-outlined">share_location</span>
+      </a>
+    </div>
+
+    <p class="footer-copy">© 2026 Karak and Go. Stay Wavy.</p>
+  </footer>
+
+  <!-- =====================================================
+       BOTTOM NAV BAR (Mobile Only — hidden 768px+)
+       ===================================================== -->
+  <nav class="bottom-nav" aria-label="Mobile navigation" id="bottomNav">
+
+    <a class="bottom-nav-item active" href="#hero" data-section="hero">
+      <span class="icon material-symbols-outlined">home</span>
+      <span class="label">Home</span>
+    </a>
+
+    <a class="bottom-nav-item" href="#menu" data-section="menu">
+      <span class="icon material-symbols-outlined">coffee</span>
+      <span class="label">Menu</span>
+    </a>
+
+    <!-- Raised center action -->
+    <a class="bottom-nav-item bottom-nav-center" href="#culture" data-section="culture">
+      <span class="icon material-symbols-outlined">auto_awesome</span>
+      <span class="label">Culture</span>
+    </a>
+
+    <a class="bottom-nav-item" href="#community" data-section="community">
+      <span class="icon material-symbols-outlined">group</span>
+      <span class="label">Community</span>
+    </a>
+
+    <a class="bottom-nav-item" href="#footer" data-section="footer">
+      <span class="icon material-symbols-outlined">shopping_bag</span>
+      <span class="label">Order</span>
+    </a>
+
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

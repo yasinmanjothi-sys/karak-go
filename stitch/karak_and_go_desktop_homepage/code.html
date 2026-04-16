@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@700;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "background": "#fff8f3",
+              "primary": "#002c27",
+              "on-surface": "#261903",
+              "tertiary": "#002b32",
+              "surface-container": "#ffebd1",
+              "surface-tint": "#3a665f",
+              "on-error": "#ffffff",
+              "on-secondary-container": "#725500",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#a4cdd7",
+              "tertiary-fixed": "#c0eaf4",
+              "secondary-fixed": "#ffdf9b",
+              "on-primary-fixed": "#00201c",
+              "inverse-primary": "#a1d0c7",
+              "on-surface-variant": "#404847",
+              "secondary": "#785a00",
+              "on-secondary-fixed-variant": "#5b4300",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#f2bf40",
+              "surface-container-highest": "#f9dfb9",
+              "surface-bright": "#fff8f3",
+              "surface-dim": "#f1d6b1",
+              "on-tertiary-fixed-variant": "#234c55",
+              "inverse-surface": "#3d2e14",
+              "tertiary-container": "#164149",
+              "on-primary-fixed-variant": "#214e48",
+              "surface-container-high": "#ffe4bf",
+              "on-secondary-fixed": "#251a00",
+              "error-container": "#ffdad6",
+              "outline": "#707977",
+              "on-tertiary-fixed": "#001f25",
+              "inverse-on-surface": "#ffeeda",
+              "on-tertiary-container": "#84adb6",
+              "on-background": "#261903",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#fff2e2",
+              "error": "#ba1a1a",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#bdece3",
+              "on-primary-container": "#82afa7",
+              "primary-container": "#14433d",
+              "on-secondary": "#ffffff",
+              "outline-variant": "#c0c8c6",
+              "surface": "#fff8f3",
+              "surface-variant": "#f9dfb9",
+              "secondary-container": "#feca4b",
+              "primary-fixed-dim": "#a1d0c7"
+            },
+            fontFamily: {
+              "headline": ["Noto Serif"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .die-cut {
+        border: 2px solid white;
+        box-shadow: 0 12px 24px rgba(120, 90, 0, 0.08);
+      }
+      .wavy-divider {
+        mask-image: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path d="M0,160L48,176C96,192,192,224,288,213.3C384,203,480,149,576,144C672,139,768,181,864,186.7C960,192,1056,160,1152,144C1248,128,1344,128,1392,128L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z" fill="black"/></svg>');
+        mask-repeat: no-repeat;
+        mask-position: bottom;
+      }
+      .checkerboard-bg {
+        background-color: #f2bf40;
+        background-image:  linear-gradient(45deg, #feca4b 25%, transparent 25%), linear-gradient(-45deg, #feca4b 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #feca4b 75%), linear-gradient(-45deg, transparent 75%, #feca4b 75%);
+        background-size: 60px 60px;
+        background-position: 0 0, 0 30px, 30px -30px, -30px 0px;
+      }
+      .vertical-stripes {
+        background: repeating-linear-gradient(90deg, #bdece3, #bdece3 40px, #fff8f3 40px, #fff8f3 80px);
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-4 left-1/2 -translate-x-1/2 w-[95%] max-w-7xl rounded-full border-2 border-white/50 bg-white/70 dark:bg-stone-900/70 backdrop-blur-xl flex justify-between items-center px-8 py-3 z-50 shadow-[0_12px_24px_rgba(120,90,0,0.08)]">
+<div class="text-2xl font-black text-[#14433D] dark:text-[#bdece3] uppercase tracking-tighter font-headline">Karak and Go</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-[#14433D] dark:text-[#feca4b] border-b-2 border-[#14433D] pb-1 font-headline font-bold tracking-tight hover:scale-105 hover:rotate-1 transition-all duration-300" href="#">Menu</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#14433D] transition-colors font-headline font-bold tracking-tight hover:scale-105 hover:rotate-1 transition-all duration-300" href="#">Culture</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#14433D] transition-colors font-headline font-bold tracking-tight hover:scale-105 hover:rotate-1 transition-all duration-300" href="#">Community</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#14433D] transition-colors font-headline font-bold tracking-tight hover:scale-105 hover:rotate-1 transition-all duration-300" href="#">Find Us</a>
+</div>
+<button class="bg-primary text-white px-6 py-2 rounded-full font-bold die-cut hover:scale-105 hover:rotate-1 transition-all duration-300 active:scale-95 ease-in-out">
+            Order Now
+        </button>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-24 pb-32 px-6 overflow-hidden bg-gradient-to-b from-surface-container-low to-background">
+<!-- Organic Waves -->
+<div class="absolute inset-0 opacity-20 pointer-events-none">
+<svg class="absolute top-0 left-0 w-full" fill="none" viewbox="0 0 1440 800" xmlns="http://www.w3.org/2000/svg">
+<path d="M-100 200C200 100 400 500 800 300C1200 100 1500 400 1600 200V0H-100V200Z" fill="#f9dfb9"></path>
+</svg>
+</div>
+<div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+<div class="text-center lg:text-left">
+<h1 class="font-headline text-7xl md:text-8xl lg:text-[10rem] leading-[0.85] tracking-tighter text-primary mb-8">
+                    Stay <span class="text-secondary">Wavy</span>,<br/>Karak <span class="text-secondary-fixed-dim">Daily</span>.
+                </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-lg mx-auto lg:mx-0 mb-10 font-medium">
+                    The local cult favorite is finally here. Spiced tea, layered lattes, and that sunset-state-of-mind.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+<button class="bg-primary text-white text-xl px-10 py-5 rounded-full font-black die-cut hover:scale-105 transition-all">
+                        DRINK NOW
+                    </button>
+<button class="bg-secondary-container text-on-secondary-container text-xl px-10 py-5 rounded-full font-black die-cut hover:scale-105 transition-all">
+                        OUR STORY
+                    </button>
+</div>
+</div>
+<div class="relative flex justify-center items-center h-[500px]">
+<!-- Layered Die-Cut Images -->
+<div class="absolute z-20 -rotate-6 translate-x-12 translate-y-12 w-64 h-80 bg-white p-3 die-cut transform hover:rotate-0 transition-transform duration-500">
+<img alt="" class="w-full h-full object-cover rounded-sm" data-alt="Iced specialty coffee with layered milk and espresso" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQEqzYGr6OKlGxsRHt53UCrCMLxbfJXrGMgtvWkhCkG9C6lfIPImp0GduA_j-uu2cNvXee5eErQMQlw1GBnutfLXjSDJT0Q-Mk_I7u7Kzmw0IcDfgtYnkoFQF9oIpRLzJAeynjFnQFvnzzYv1z3N2ygfQW4i31U5XHhiehn1yRX2Zgd86fJ-_qB3aAdqgKQsozUHrLNjV4iYDbFCjRPMVBXoMn0XTqb2CbPSdQgvGPXUXo2iSwpqPp92nZazLQpTIWZQrzWuLnFXM"/>
+</div>
+<div class="absolute z-30 rotate-3 -translate-x-8 -translate-y-8 w-72 h-96 bg-white p-4 die-cut transform hover:-rotate-1 transition-transform duration-500">
+<img alt="" class="w-full h-full object-cover rounded-sm" data-alt="Steaming hot karak tea with saffron and cardamom" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmc3QhofnWCg_7BLOdjM3rBsaBaDrmgFvf3CrBKGeMHzpEnap4FfmbFb8vbR7tk-lpEuMP0noylSSmOvU2b7PHLqRIQvQUTw4xL9U8zXOi3bkvhTVQGB7COPt1bmZrghpnD6Rt3qr0536wwx0Y6exTU3qCDOou9hjxmyPJfXX_RKLjckDBNck8gRsVfTUf-J59eGm2ncI1JdygNHi24BAT2J5XxjqBLwSnIoKym2WZkPfjAscI8NnkbspJtEd84jCTrSvMR_p_ajQ"/>
+</div>
+<div class="absolute z-10 rotate-12 translate-x-32 -translate-y-20 w-56 h-72 bg-white p-2 die-cut hidden md:block">
+<img alt="" class="w-full h-full object-cover rounded-sm" data-alt="Aesthetic closeup of tea pouring into a cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnBPxnUoIbu2zDS7zvt_5lR_xdq9JXgqMyyRlGDoJVo8_wG4kbc0tA0ikN-CkmyA8XeZi_I0oWcXo5F5RzFdnVs9mGmip4HvX0MUkmLce9_P8uH6vZoleFAdnKPH9SoKX7l3DBZTne_5rIkg_HxOwp-mrU2j0dpzaCtNT0vbhAJybFSkVzcegzOodZCbjB04AoD7QqVuwDBwwNFUa0f7ZVMTsvVQAFod9wWi8JjTSB-HyDVdx8PvWK-4YmgbMNlHbMTls-FL6fCoQ"/>
+</div>
+<!-- Decorative Sticker Elements -->
+<div class="absolute top-0 right-10 z-40 bg-secondary-fixed-dim text-on-secondary-fixed p-4 rounded-full die-cut rotate-12 font-black tracking-widest text-xs">
+                    NEW DROP!
+                </div>
+<div class="absolute bottom-0 left-0 z-40 text-primary-fixed-dim scale-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Culture Module -->
+<section class="relative py-32 px-6 checkerboard-bg overflow-hidden">
+<div class="max-w-5xl mx-auto flex flex-col items-center text-center">
+<div class="mb-16 -rotate-2 bg-surface-container-lowest p-8 die-cut relative">
+<!-- Digital Tape -->
+<div class="absolute -top-4 -left-6 w-32 h-10 bg-tertiary-fixed/40 rotate-12 z-10"></div>
+<h2 class="font-headline text-6xl md:text-8xl text-primary leading-none tracking-tighter">
+                    Less talk<br/>more Karak
+                </h2>
+<div class="mt-8 flex justify-center">
+<div class="w-80 h-96 bg-white p-4 die-cut rotate-3 shadow-2xl relative">
+<img alt="" class="w-full h-full object-cover" data-alt="Two people laughing while sharing cups of tea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDimEIHB1AZ7zLX9MDp2Mb1Y8uinDyLS2_2xa9lR0ZD73KdQGsrHt2fRtb19gz37cT9b7-4DFi68PHfHDp4W_pobis4B-8pW18pMRCSsDYNfl6GF4WsXuXz4ceqQoSBHRqKebvLbl4VBVH7bYkMrDdDDojrQWm_VGu7hf4Z14IA6bc-bRndOUsIEeqQxKW54ozukUmsx-LTThg_0JBPMgosEnJxioOGY-MOlEUwaniZgFCauSj-cayQDioRkzZhj4KkPKPJx16iA_c"/>
+<p class="font-headline text-xl mt-4 italic text-primary">Est. 2024</p>
+<!-- Bow SVG Decor -->
+<div class="absolute -bottom-6 -right-6 text-primary-fixed scale-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fluid</span>
+</div>
+</div>
+</div>
+</div>
+<p class="max-w-2xl text-2xl font-medium text-primary-container leading-relaxed">
+                We're a culture of morning risers and midnight talkers. Karak isn't just a drink; it's the rhythm of our streets, distilled into a cup of liquid gold.
+            </p>
+</div>
+</section>
+<!-- Menu Carousel -->
+<section class="py-32 px-6 vertical-stripes">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<h3 class="font-headline text-6xl text-primary tracking-tighter">Liquid Energy</h3>
+<p class="text-primary font-bold uppercase tracking-widest text-sm">Scroll to Explore →</p>
+</div>
+<div class="flex overflow-x-auto gap-12 pb-12 no-scrollbar snap-x">
+<!-- Item 1 -->
+<div class="flex-none w-72 md:w-80 snap-center">
+<div class="bg-white p-4 die-cut rotate-2 hover:rotate-0 transition-transform">
+<div class="aspect-[4/5] bg-surface-container-low mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Vibrant green matcha latte with foam art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl9XSCChrDpGW5T1LQN6ZfYB4ccX6v152tC4_H2dBL1s17EZc4vkqoszhJBP3jf_KIaPiOmDRXsAF6F8X_UlIuMwoWotTC354TD5lFD2ZPpE3rOKbEWhBIWUGYt-br6up2x5-bhBz59nUxAOGHultUv_XabSJboINgUcEk84nyqFJbHD_sfVZt2A3A4sdVFGAeAF0K8QrM_ynWAU2AUUMMi00buKP3mJUDAVKQTEOcRrVDt7RgBpPXQpANFAxdOWoc18NLaFxV-lI"/>
+</div>
+<h4 class="font-headline text-2xl text-primary">Matcha Girlie</h4>
+<p class="text-on-surface-variant text-sm mt-1">Ceremonial grade, silky oat milk.</p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-black text-xl">$6.50</span>
+<button class="bg-primary-fixed text-primary px-4 py-2 rounded-full font-bold text-xs uppercase die-cut">Add</button>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="flex-none w-72 md:w-80 snap-center">
+<div class="bg-white p-4 die-cut -rotate-1 hover:rotate-0 transition-transform">
+<div class="aspect-[4/5] bg-surface-container-low mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Traditional hot karak tea with froth" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASGiD7mMVm9yeuPYvJ7o0kbaJF_3Hwghr7ygV3-nhde5x9SM93BHh0DsbQ1_mVbq02psucMmwL027rpdN46p2gtF_L3hoyIBznFnTluvkqPRuBflZ2YXtTzGpDyKlFpLq8GauGFhIXrbLnOC2_dz5AKwd3qZZmw_MWNkOJQRA2ACnPcC3BOEOCMsDdB2GFI9PmV_2SIPxr0BK2rgazNHC_qZO3i3eV-UsLZK67bSotZL4DChqevpbeLE-YPhWRUgrSEnZbtSoe6G0"/>
+</div>
+<h4 class="font-headline text-2xl text-primary">OG Karak</h4>
+<p class="text-on-surface-variant text-sm mt-1">Slow-cooked spices, signature tea.</p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-black text-xl">$5.00</span>
+<button class="bg-primary-fixed text-primary px-4 py-2 rounded-full font-bold text-xs uppercase die-cut">Add</button>
+</div>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="flex-none w-72 md:w-80 snap-center">
+<div class="bg-white p-4 die-cut rotate-3 hover:rotate-0 transition-transform">
+<div class="aspect-[4/5] bg-surface-container-low mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Iced latte with chocolate drizzle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlbRYVLk5uu6X2fYdQy2w-Z8VzAA_V_0FI1DkPtsB4UmJ3THPSbv1yd0naeT9_yxIw5qXR25WmMQX2vGDxbw6lieaI_FS0lQn3jqdHOzIzLcMOzsMfNiZjbNXKZ0OPgfurNw7NKX_lb5N_1ULA8LLLt8-ZD_enPhWIALWT0UTmfOGshWaObOGGsk5y3gtDRE446-oMRWDtelc8g1mrAPPH05t4VqaqRyHw59Q_ep9rRo2Tu8RfWdzi9wydeN0aDCFgg7EWyL9Biv0"/>
+</div>
+<h4 class="font-headline text-2xl text-primary">Spiced Mocha</h4>
+<p class="text-on-surface-variant text-sm mt-1">Double shot espresso, cardamom cocoa.</p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-black text-xl">$7.00</span>
+<button class="bg-primary-fixed text-primary px-4 py-2 rounded-full font-bold text-xs uppercase die-cut">Add</button>
+</div>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="flex-none w-72 md:w-80 snap-center">
+<div class="bg-white p-4 die-cut -rotate-2 hover:rotate-0 transition-transform">
+<div class="aspect-[4/5] bg-surface-container-low mb-4 overflow-hidden">
+<img alt="" class="w-full h-full object-cover" data-alt="Blue spirulina tea drink in a clear cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0Wb4COMRSeuYYeh3tW1UY270Ru4JPqzE_huYOcWB1Dr6TL4Aj8UuOL0ax4jNbVLCH7CNa3uUChe93k2qP_oLCtEk0vbmf9XxW79jfmfurkqwR4BzpweBvT4G34uN5shZtrKUXNPv1WOQ5dK7zC2jqNPwfhMzbB7q_BhxUE3e6_OAwQvx2EGl_x-Yu511r-Qp0s09ihU9kFJWQ4rY2JKa5rMR5Onro8RuZpHyXggVuAcEd_b4XZURfyHkmXKKiV73UR9H4SdB2bqM"/>
+</div>
+<h4 class="font-headline text-2xl text-primary">Sky High</h4>
+<p class="text-on-surface-variant text-sm mt-1">Spirulina, coconut water, lime zesty.</p>
+<div class="mt-4 flex justify-between items-center">
+<span class="font-black text-xl">$7.50</span>
+<button class="bg-primary-fixed text-primary px-4 py-2 rounded-full font-bold text-xs uppercase die-cut">Add</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Community Grid -->
+<section class="py-32 px-6 bg-surface-bright relative">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-24">
+<span class="label-md font-bold text-secondary-fixed-dim uppercase tracking-[0.2em]">Our Community</span>
+<h3 class="font-headline text-6xl md:text-8xl text-primary mt-4 tracking-tighter">Stay Wavy In The Wild</h3>
+</div>
+<div class="columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8">
+<!-- Grid Item 1 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut -rotate-2 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Aesthetic interior of a modern coffee shop" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzCOmrmvEVy_lLgAtSiMiP9FPJK6IfKaKqa9kFfzOgjkwCIcDYCufz63NZN43eSQ7kN_WkI4aZWH4iBwmyRSUIl2ilD_vN0NlWKJxXM2oLLsIw8vCsQR7t9Q4aNBZl2oXh04-RhF3_GFDUMpgiHkaZXIQJMGz91fNz0zhXkS7t9BNkDLaNP1rTzOLiCk5maKmmijNZa6sH3bPticlyFmvSdS8yK-6CrXtGtSVqBdQXVomRk4FQ7xLztK17X0SbS1H3la6lsGmxofY"/>
+</div>
+<!-- Digital Sticker -->
+<div class="absolute -top-4 -right-4 z-10 text-secondary-fixed-dim rotate-12 scale-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<!-- Grid Item 2 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut rotate-1 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Group of friends drinking tea in the sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnxuaZpP5TSO2qUthfZhYGiEIoRnxn5JNzrM6ln-1YuZnpwM2yK0kyEyEHOwfC7q-VI6MwcoHkYVTEw5O-1imbof_ZtZHOlvTc8ksqVaIokuTXcBQdgN14DZcYIbuFDIN_s-Sbncdw_K_Oucd335m0siyMCDuH7znmhOK07oxEfLNkOyBNnBdMZ8JvEbMh6kxZrXgvN-jWNviIcNN6Pq6i-fcmBASG_ibR7Vr5OIq0rat-Nol-XqcValNz6eBgtdMUv2-1PvWRfqE"/>
+</div>
+<!-- Bow Decor -->
+<div class="absolute -bottom-6 -left-6 z-10 text-primary-fixed rotate-45 scale-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+</div>
+<!-- Grid Item 3 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut rotate-3 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Overhead shot of a cup of coffee on a wooden table" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALs1lmNUgdJ7NXzSE7BbJQbmQWZEMo2FOm8V9qRhzvuGXClHeMuvIIkBBqs3m6HXouOCk-B-_iYJ6pzqBScQNC85rLVzcpFccZRPfgJYCIjog0EJUr6iT1F12sErkumo5RaeR0HXWtwzKC2jKfLgG3YIXAHkY2DFvhcAiJUryysgGHcbtXBLJefn4X8YnCmV4mJjqd3u5qUWyNpu82rwsNHD-CTFopm-Jct4GmVDa7t_W3Q82shVhkgz4LcqPgpqWoWrhcxUiazTk"/>
+</div>
+</div>
+<!-- Grid Item 4 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut -rotate-1 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Pouring milk into a steaming cup of tea" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbhAeN0QUZfngqOTUsviNecOauAEIoG_ZRqrNKgeUbUK8If85vfAtzC4hXrlanH2IK3fmPqep_C7cUaF05eygujZK6t2QBCPIxlt2ks9pdOLQWSfzfHgI0daeXh4mRTzC-ZibRVX_rbcIFs3Ly3qfPZ9CLO5Bgn6xFzcYCEmzhuW1yyZtlnCdZE2cN5kSx5zCAi8g2GcnoS7loIM2akDGSCeEEVZu92C1D1I-cso6mAJXti6h7sXrGkcXhnlIcY2PVUaiQz-L3xdE"/>
+</div>
+</div>
+<!-- Grid Item 5 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut rotate-2 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Smiling person holding a takeaway tea cup" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo1_DEGiA6sbBertK-TGK5uUb2fkdp4jlxNgkniNlUyr_32r8_m1YZH42vxltSS5DNloqKq17zF2qL9ROYT6bmIoQCz_V3UBPdFUdwJRHjGE1Ah_PMZrqJPxscWxLvkxp2zkwU6rWXu3ian_Tildjhx6dhplWWiUW76azrO6Xj3CCkJN-riwJjP4uSJOdjfQeXFiy2ciKFpqDz8Sjk5UmZDgBbNiySrtuItlMvtPQHS6FXeD4ob8oN6Nykp_bYE3CMCB08XQ1Qf0o"/>
+</div>
+<div class="absolute top-1/2 -left-6 z-10 bg-tertiary-fixed text-primary px-3 py-1 die-cut -rotate-12 text-xs font-black uppercase">
+                        SQUAD GOALS
+                    </div>
+</div>
+<!-- Grid Item 6 -->
+<div class="relative group">
+<div class="bg-white p-3 die-cut -rotate-3 group-hover:rotate-0 transition-transform duration-300">
+<img alt="" class="w-full object-cover" data-alt="Green tea latte in a white ceramic mug" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNzeHi3msAdq0Ctt6leAG0pg-htT3twgoab1McrARVdAn6g1cG2D_GDDj4MevxySm2HmByCWHJ75iTzLJbYR2z4QsFGPwET7lZB7IcV0f4H6rZa9_Kw6vmy51r-gC4wK4KOTHHfdRG_PaFyssUdh-OSj2AM_wagBwWRdhh5-9T7vB6uEdB0ckqjne2HM288abo2JIjFNMJVpAJYmgo9tzaN8J0BJWQv2uEzY_aR-nWvp4pvffay6pS4dwbwWa4sakqmIyuaoWJld4"/>
+</div>
+</div>
+</div>
+<div class="mt-20 text-center">
+<button class="bg-primary text-white text-xl px-12 py-6 rounded-full font-black die-cut hover:scale-105">
+                    JOIN THE COMMUNITY
+                </button>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full py-16 px-8 flex flex-col items-center gap-8 bg-[#f9dfb9] dark:bg-stone-900 rounded-t-[4rem]">
+<div class="text-3xl font-black text-[#14433D] dark:text-[#feca4b] font-headline">Karak and Go</div>
+<div class="flex flex-wrap justify-center gap-12">
+<a class="font-body text-sm tracking-normal text-[#14433D] dark:text-[#f2bf40] opacity-80 hover:opacity-100 hover:text-[#14433D] hover:-translate-y-0.5 transition-all" href="#">Privacy</a>
+<a class="font-body text-sm tracking-normal text-[#14433D] dark:text-[#f2bf40] opacity-80 hover:opacity-100 hover:text-[#14433D] hover:-translate-y-0.5 transition-all" href="#">Terms</a>
+<a class="font-body text-sm tracking-normal text-[#14433D] dark:text-[#f2bf40] opacity-80 hover:opacity-100 hover:text-[#14433D] hover:-translate-y-0.5 transition-all" href="#">Brew Guide</a>
+<a class="font-body text-sm tracking-normal text-[#14433D] dark:text-[#f2bf40] opacity-80 hover:opacity-100 hover:text-[#14433D] hover:-translate-y-0.5 transition-all" href="#">Wholesale</a>
+</div>
+<div class="mt-8 flex gap-6">
+<a class="text-primary hover:scale-125 transition-transform" href="#"><span class="material-symbols-outlined">alternate_email</span></a>
+<a class="text-primary hover:scale-125 transition-transform" href="#"><span class="material-symbols-outlined">camera_enhance</span></a>
+<a class="text-primary hover:scale-125 transition-transform" href="#"><span class="material-symbols-outlined">share_location</span></a>
+</div>
+<p class="font-body text-sm tracking-normal text-[#14433D] dark:text-[#f2bf40] mt-8">© 2024 Karak and Go. Stay Wavy.</p>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-4 pt-2 md:hidden bg-[#fff8f3]/80 dark:bg-stone-950/80 backdrop-blur-lg rounded-t-[2.5rem] border-t-2 border-white/30 shadow-[0_-8px_20px_rgba(120,90,0,0.05)]">
+<a class="flex flex-col items-center justify-center p-2 text-stone-500 hover:text-[#14433D] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center p-2 text-stone-500 hover:text-[#14433D] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="coffee">coffee</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Menu</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-[#14433D] text-white rounded-full p-3 mb-2 transform -translate-y-2 border-4 border-white shadow-lg transition-transform active:scale-110 active:rotate-3" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Culture</span>
+</a>
+<a class="flex flex-col items-center justify-center p-2 text-stone-500 hover:text-[#14433D] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label text-[10px] font-bold uppercase tracking-widest mt-1">Order</span>
+</a>
+</nav>
+</body></html>
